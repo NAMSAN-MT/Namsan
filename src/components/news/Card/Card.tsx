@@ -34,10 +34,16 @@ const Card = (props: CardProps) => {
           <S.LabelBox type={item.newsType} className="card-label">
             <p>{item.newsType === 'media' ? item.agency : '최근 업무사례'}</p>
           </S.LabelBox>
-          <S.Title className="card-title">{item.title}</S.Title>
+          <S.Title as="h3" className="card-title">
+            {item.title}
+          </S.Title>
           <S.Content className="card-content">{item.summary}</S.Content>
           <S.Date className="card-date">
-            <p>{item.dateYearMonth}</p>
+            <p>
+              <time dateTime={item.dateYearMonth.replace(/\./g, '-')}>
+                {item.dateYearMonth}
+              </time>
+            </p>
             <div className="divider" />
           </S.Date>
         </S.Card>

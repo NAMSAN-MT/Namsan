@@ -14,7 +14,7 @@ const SecondSection = (props: ISecondSectionProps) => {
   return (
     <AnimationWrapper variantName="transition" initial="hidden" threshold={0.4}>
       <S.SecondWrapper>
-        <S.Title>{t('main.title2')}</S.Title>
+        <S.Title as="h2">{t('main.title2')}</S.Title>
         <S.Description
           dangerouslySetInnerHTML={{
             __html: t.raw(`main.description2${suffix}`),

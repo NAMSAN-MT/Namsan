@@ -4,7 +4,7 @@ import { NewsType } from '@Type/api.type';
 export interface CardProps {
   type: 'main' | 'news';
   isLoading: boolean;
-  newsList: NewsMin[];
+  newsList: Omit<NewsMin, 'date'>[];
   urlPage?: string;
   newsType?: NewsType;
   searchValue?: string;

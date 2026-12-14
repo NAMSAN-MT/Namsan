@@ -51,7 +51,7 @@ const FirstSection = (props: IFirstSectionProps) => {
       <S.TextWrapper $visible={startSlide}>
         {props.isMobile ? (
           <>
-            <S.Title>
+            <S.Title as="h1">
               {props.intl.formatMessage({
                 id: `main.title1`,
               })}
@@ -60,7 +60,7 @@ const FirstSection = (props: IFirstSectionProps) => {
           </>
         ) : (
           <>
-            <S.Title>Namsan</S.Title>
+            <S.Title as="h1">Namsan</S.Title>
             <S.SubTitle>Lim, Chung & Suh</S.SubTitle>
             <S.Description>
               {props.intl.formatMessage({
