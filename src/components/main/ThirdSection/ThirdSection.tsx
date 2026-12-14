@@ -27,6 +27,7 @@ const ThirdSection = (props: IThirdSectionProps) => {
               <S.LeftWrapper>
                 <S.SubTitle>{t('main.title3_1')}</S.SubTitle>
                 <S.Title
+                  as="h2"
                   dangerouslySetInnerHTML={{
                     __html: t.raw(`main.title3_2${suffix}`),
                   }}

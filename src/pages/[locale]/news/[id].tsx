@@ -25,7 +25,6 @@ const NewsDetailPage: React.FC<Props> = ({ news }) => {
         ogTitle={news?.title ?? undefined}
         description={news?.summary ?? undefined}
         ogDescription={news?.summary ?? undefined}
-        ogUrl={news?.originalLink ?? undefined}
         ogImage={news?.newsImageData?.src || undefined}
       />
       <NewsWrapper outerPadding="100px 90px 160px" innerWidth="996px">

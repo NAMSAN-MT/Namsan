@@ -1,4 +1,5 @@
 import Layout from '@Components/common/Layout';
+import SEO from '@Components/common/Seo/Seo';
 import MemberList from '@Components/members/MemberList';
 import MembersTitle from '@Components/members/MembersTitle';
 import MembersWrapper from '@Components/members/MembersWrapper';
@@ -16,13 +17,16 @@ interface Props {
 }
 
 const Members: React.FC<Props> = ({ members, workMap }) => (
-  <Layout>
-    <MembersWrapper>
-      <MembersTitle />
-      <SearchBar members={members} workMap={workMap} />
-      <MemberList members={members} />
-    </MembersWrapper>
-  </Layout>
+  <>
+    <SEO />
+    <Layout>
+      <MembersWrapper>
+        <MembersTitle />
+        <SearchBar members={members} workMap={workMap} />
+        <MemberList members={members} />
+      </MembersWrapper>
+    </Layout>
+  </>
 );
 
 export default Members;
