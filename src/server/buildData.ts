@@ -74,7 +74,9 @@ let _news: Promise<NewsDoc[]> | null = null;
 export const getAllMembers = (): Promise<MemberDoc[]> =>
   (_members ??= GetDataListQuery<MemberDoc>({
     endPoint: 'members',
-    queries: [{ queryType: 'orderby', fieldPath: 'order', directionStr: 'asc' }],
+    queries: [
+      { queryType: 'orderby', fieldPath: 'order', directionStr: 'asc' },
+    ],
   }));
 
 /** work, ordered by `categoryId` ascending (matches gatsby-node `allWork(sort:{categoryId:ASC})`). */
@@ -96,7 +98,9 @@ export const getAllWork = (): Promise<WorkDoc[]> =>
 export const getAllNews = (): Promise<NewsDoc[]> =>
   (_news ??= GetDataListQuery<NewsDoc>({
     endPoint: 'news',
-    queries: [{ queryType: 'orderby', fieldPath: 'date', directionStr: 'desc' }],
+    queries: [
+      { queryType: 'orderby', fieldPath: 'date', directionStr: 'desc' },
+    ],
   }));
 
 /**
@@ -113,8 +117,9 @@ export const imageUrl = async (path: string): Promise<string> => {
   if (!path) return '';
   try {
     return await getFileFromStorage(path);
-  } catch (e: any) {
-    if (e?.code === 'storage/object-not-found') return '';
+  } catch (e) {
+    if ((e as { code?: string })?.code === 'storage/object-not-found')
+      return '';
     throw e;
   }
 };

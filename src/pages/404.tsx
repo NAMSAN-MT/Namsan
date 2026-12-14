@@ -23,7 +23,9 @@ const NotFoundPage = () => {
         <title>Not found</title>
       </Head>
       <main style={pageStyles}>
-        <h1 style={headingStyles}>페이지를 찾을 수 없습니다 / Page not found</h1>
+        <h1 style={headingStyles}>
+          페이지를 찾을 수 없습니다 / Page not found
+        </h1>
         <p style={paragraphStyles}>
           요청하신 페이지를 찾을 수 없습니다.
           <br />

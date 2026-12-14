@@ -2,7 +2,11 @@ import React from 'react';
 import IntroduceWrapper from '@Components/introduce/IntroduceWrapper';
 import Layout from '@Components/common/Layout';
 import SEO from '@Components/common/Seo/Seo';
-import { localePaths, localeProps, type LocalePageProps } from '@I18n/getStaticProps';
+import {
+  localePaths,
+  localeProps,
+  type LocalePageProps,
+} from '@I18n/getStaticProps';
 
 const Introduce = ({ locale }: LocalePageProps) => {
   return (

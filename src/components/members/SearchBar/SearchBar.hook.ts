@@ -13,10 +13,7 @@ const useSerachBar = ({
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    (async () => {
-      const _optionList = [defaultOption, ...optionList];
-      setOptionList(_optionList);
-    })();
+    setOptionList([defaultOption, ...optionList]);
   }, []);
 
   // initOption arrives empty on first render (router.query not ready yet) and

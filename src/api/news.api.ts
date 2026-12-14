@@ -1,6 +1,6 @@
 import { IMember, News } from '@Interface/api.interface';
 import { EndPointType, TQuery } from '@Type/api.type';
-import { documentId } from 'firebase/firestore';
+import { documentId, QueryDocumentSnapshot } from 'firebase/firestore';
 import { getTimestampToDate } from '../utils/date';
 import { getData, GetDataListQuery, getFileFromStorage } from './index.api';
 
@@ -63,12 +63,12 @@ export const getNewsMember = async (_documentId: string) => {
       const results = await Promise.all(
         data.memberId.map(async memberId => {
           const memberSnapshot = await memberId.get();
-          const { imagePath, name, position, order } = await getData<{
+          const { imagePath, name, position, order } = getData<{
             imagePath: string;
             name: string;
             position: string;
             order: string;
-          }>(memberSnapshot);
+          }>(memberSnapshot as unknown as QueryDocumentSnapshot);
           const profileImage = await getFileFromStorage(imagePath);
           return {
             profileImage,

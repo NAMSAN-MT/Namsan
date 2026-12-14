@@ -21,7 +21,7 @@ const useForthSection = (initialNewsList?: Omit<NewsMin, 'date'>[]) => {
 
   const handleNavigateTo = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
-    handleNavigate('news');
+    void handleNavigate('news');
   };
 
   return {

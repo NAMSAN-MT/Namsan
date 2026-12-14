@@ -29,7 +29,7 @@ const useLayout = () => {
     e: React.MouseEvent<HTMLButtonElement | HTMLDivElement>,
   ) => {
     e.preventDefault();
-    navigator.clipboard.writeText(window.location.href);
+    void navigator.clipboard.writeText(window.location.href);
     isEmpty(toastMessage) && setToastMessage('링크가 복사 되었습니다.');
   };
 

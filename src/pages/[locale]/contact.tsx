@@ -5,7 +5,11 @@ import ContactWrapper from '@Components/contact/ContactWrapper';
 import Layout from '@Components/common/Layout';
 import { DividerWrapper } from '@Components/contact/Divider/Divider.style';
 import SEO from '@Components/common/Seo/Seo';
-import { localePaths, localeProps, type LocalePageProps } from '@I18n/getStaticProps';
+import {
+  localePaths,
+  localeProps,
+  type LocalePageProps,
+} from '@I18n/getStaticProps';
 
 const Contact = ({ locale }: LocalePageProps) => {
   return (

@@ -9,11 +9,13 @@ const AnimationImage = (props: AnimationImageProps) => {
   useEffect(() => {
     if (!ref.current) return;
 
-    const observer = new IntersectionObserver((event: any) => {
-      if (event[0].intersectionRatio > 0) {
-        setOn(true);
-      }
-    });
+    const observer = new IntersectionObserver(
+      (event: IntersectionObserverEntry[]) => {
+        if (event[0].intersectionRatio > 0) {
+          setOn(true);
+        }
+      },
+    );
     observer.observe(ref.current);
   }, []);
 

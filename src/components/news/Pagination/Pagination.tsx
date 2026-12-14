@@ -58,7 +58,7 @@ const Pagination = (props: PaginationProps) => {
   const handleMovePrev = () => {
     if (booleanObj.isPrev) {
       const newPage = page - 9 < 1 ? 1 : page - 9;
-      router.push(
+      void router.push(
         toQuery(locale, props.newsType, newPage, props.sort),
         undefined,
         {
@@ -71,7 +71,7 @@ const Pagination = (props: PaginationProps) => {
   const handleMoveNext = () => {
     if (booleanObj.isNext) {
       const newPage = 9 + page > nbPages ? nbPages : 9 + page;
-      router.push(
+      void router.push(
         toQuery(locale, props.newsType, newPage, props.sort),
         undefined,
         {

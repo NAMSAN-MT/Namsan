@@ -24,7 +24,7 @@ const Member = (props: MemberProps & WithIntlProps) => {
       return;
     }
 
-    router.push(`/${props.intl.locale}/work/${category}`);
+    void router.push(`/${props.intl.locale}/work/${category}`);
   };
 
   return (

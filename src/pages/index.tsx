@@ -6,7 +6,7 @@ import { defaultLocale } from '@I18n/config';
 export default function RootRedirect() {
   const router = useRouter();
   useEffect(() => {
-    router.replace(`/${defaultLocale}/`);
+    void router.replace(`/${defaultLocale}/`);
   }, [router]);
 
   return (
