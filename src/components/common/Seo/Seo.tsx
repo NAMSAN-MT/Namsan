@@ -1,27 +1,43 @@
 import Head from 'next/head';
+import { useRouter } from 'next/router';
 import React from 'react';
 import { siteMetadata } from '@Config/siteMetadata';
+import { locales } from '@I18n/config';
 import { ISeoProps } from './Seo.interface';
 
+const LOCALE_PREFIX = new RegExp(`^/(${locales.join('|')})(?=/|$)`);
+
+// asPath is the resolved URL even while prerendering SSG pages (e.g. /ko/news/abc).
+// trailingSlash: true → every exported URL ends with '/'.
+const toPath = (asPath: string) => {
+  const path = asPath.split(/[?#]/)[0];
+  return path.endsWith('/') ? path : `${path}/`;
+};
+
 const SEO = (props: ISeoProps) => {
+  const { asPath, query } = useRouter();
   const {
     title: defaultTitle,
     description: defaultDescription,
     ogTitle: defaultOgTitle,
     ogDescription: defaultOgDescription,
-    ogUrl,
     keywords: defaultKeywords,
     favicon,
     siteUrl,
     ogImage,
   } = siteMetadata;
 
+  const path = toPath(asPath);
+  const canonical = `${siteUrl}${path}`;
+  const localeLess = path.replace(LOCALE_PREFIX, '');
+  const isLocalized = localeLess !== path;
+  const ogLocale = query.locale === 'en' ? 'en_US' : 'ko_KR';
+
   const seo = {
     title: props.title ?? defaultTitle,
     description: props.description ?? defaultDescription,
     ogTitle: props.ogTitle ?? defaultOgTitle,
     ogDescription: props.ogDescription ?? defaultOgDescription,
-    ogUrl: props.ogUrl ?? ogUrl,
     keywords: props.keywords ?? defaultKeywords,
     favicon: `${siteUrl}${favicon}`,
     // Per-page ogImage (e.g. a news article's Storage URL) is an absolute URL
@@ -48,13 +64,30 @@ const SEO = (props: ISeoProps) => {
       />
       <meta name="title" content={seo.title} />
       <meta name="description" content={seo.description} />
+      <link rel="canonical" href={canonical} />
+      {isLocalized &&
+        locales.map(locale => (
+          <link
+            key={locale}
+            rel="alternate"
+            hrefLang={locale}
+            href={`${siteUrl}/${locale}${localeLess}`}
+          />
+        ))}
+      {isLocalized && (
+        <link
+          rel="alternate"
+          hrefLang="x-default"
+          href={`${siteUrl}/ko${localeLess}`}
+        />
+      )}
       <meta property="og:type" content="website" />
       <meta property="og:title" content={seo.ogTitle} />
       <meta property="og:description" content={seo.ogDescription} />
       <meta property="og:image" content={seo.ogImage} />
-      <meta property="og:url" content={seo.ogUrl} />
+      <meta property="og:url" content={canonical} />
       <meta name="robots" content="ALL" />
-      <meta property="og:locale" content="ko_KR" />
+      <meta property="og:locale" content={ogLocale} />
       <meta property="al:web:url" content={seo.siteUrl} />
       <meta name="keywords" content={seo.keywords} />
       <link rel="icon" href={seo.favicon} />

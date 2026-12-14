@@ -40,7 +40,6 @@ const WorkDetail: React.FC<Props> = props => {
         ogTitle={title ?? undefined}
         description={description ?? undefined}
         ogDescription={description ?? undefined}
-        ogUrl="https://www.namsanlaw.com/ko/members"
       />
       <DetailPage
         id={props.id}
