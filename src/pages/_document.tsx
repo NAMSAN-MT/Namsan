@@ -7,6 +7,7 @@ import Document, {
   NextScript,
 } from 'next/document';
 import { ServerStyleSheet } from 'styled-components';
+import { defaultLocale, locales, type Locale } from '@I18n/config';
 
 export default class MyDocument extends Document {
   static async getInitialProps(
@@ -38,8 +39,14 @@ export default class MyDocument extends Document {
   }
 
   render() {
+    // [locale] 동적 세그먼트 값으로 페이지 언어를 선언한다(/en/** → lang="en").
+    // 로케일 없는 페이지(루트 리다이렉트·404)는 기본 로케일.
+    const locale = this.props.__NEXT_DATA__.query.locale;
+    const lang = locales.includes(locale as Locale)
+      ? (locale as Locale)
+      : defaultLocale;
     return (
-      <Html lang="ko">
+      <Html lang={lang}>
         <Head />
         <body>
           <Main />
