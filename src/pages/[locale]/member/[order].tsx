@@ -21,7 +21,6 @@ const MemberPage: React.FC<Props> = ({ member }) => {
         ogTitle={member?.name ?? undefined}
         description={member?.description ?? undefined}
         ogDescription={member?.description ?? undefined}
-        ogUrl="https://www.namsanlaw.com/ko/members"
       />
       <Layout>{member && <Member member={member} />}</Layout>
     </>

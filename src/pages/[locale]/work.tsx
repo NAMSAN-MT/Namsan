@@ -1,5 +1,6 @@
 import { Container } from '@Components/common/Container/Container';
 import Layout from '@Components/common/Layout';
+import SEO from '@Components/common/Seo/Seo';
 import Work from '@Components/work';
 import { locales } from '@I18n/config';
 import { GetStaticPaths, GetStaticProps } from 'next';
@@ -15,11 +16,14 @@ interface Props {
 const WorkPage: React.FC<Props> = ({ categoryInfos, locale }) => {
   const t = useTranslations();
   return (
-    <Layout>
-      <Container title={t('work.title')}>
-        <Work categoryInfos={categoryInfos} language={locale} />
-      </Container>
-    </Layout>
+    <>
+      <SEO />
+      <Layout>
+        <Container title={t('work.title')}>
+          <Work categoryInfos={categoryInfos} language={locale} />
+        </Container>
+      </Layout>
+    </>
   );
 };
 

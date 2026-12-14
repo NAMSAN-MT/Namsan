@@ -10,7 +10,9 @@ import { IForthSectionProps } from './ForthSection.interface';
 import * as S from './ForthSection.style';
 
 const ForthSection = (props: IForthSectionProps) => {
-  const { handleNavigateTo, newsList, onCallMainNewsList } = useForthSection();
+  const { handleNavigateTo, newsList, onCallMainNewsList } = useForthSection(
+    props.initialNewsList,
+  );
 
   const threshold = props.isMobile ? 0.2 : props.isTablet ? 0 : 0.2;
   return (
@@ -23,7 +25,7 @@ const ForthSection = (props: IForthSectionProps) => {
         <S.ForthWrapper>
           <S.InnerWrapper>
             <S.TopWrapper>
-              <S.Title>
+              <S.Title as="h2">
                 {props.intl.formatMessage({
                   id: `main.button4_title`,
                 })}
