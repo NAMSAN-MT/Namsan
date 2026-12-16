@@ -1,7 +1,7 @@
 import { EventListener } from 'react-lottie';
 
 interface ILottieWrapperProps {
-  animationData: any;
+  animationData: object;
   width?: number;
   height?: number;
   loop?: boolean;

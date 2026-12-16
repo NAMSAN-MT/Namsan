@@ -33,7 +33,7 @@ const NewsListPage: React.FC<Props> = ({ newsList }) => {
 
 export default NewsListPage;
 
-export const getStaticPaths: GetStaticPaths = async () => ({
+export const getStaticPaths: GetStaticPaths = () => ({
   paths: locales.map(locale => ({ params: { locale } })),
   fallback: false,
 });

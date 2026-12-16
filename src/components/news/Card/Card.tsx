@@ -12,7 +12,7 @@ const Card = (props: CardProps) => {
     if (props.type === 'main') {
       props.onCallMainNewsList?.(3);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // 마운트 시 1회만 호출한다(의도적으로 빈 deps).
   }, []);
 
   if (props.isLoading) {
@@ -28,7 +28,7 @@ const Card = (props: CardProps) => {
       {props.newsList?.map((item, i) => (
         <S.Card
           key={i}
-          href={`/${locale}/news/${item.documentId}`}
+          href={`/${locale}/news/${item.documentId ?? ''}`}
           className="card-wrapper"
         >
           <S.LabelBox type={item.newsType} className="card-label">

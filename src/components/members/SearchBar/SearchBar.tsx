@@ -97,7 +97,7 @@ const SearchBar = ({
       businessField,
     )}&name=${encodeURIComponent(name)}`;
     const pathname = router.asPath.split('?')[0];
-    router.push(`${pathname}${search}`, undefined, { shallow: true });
+    void router.push(`${pathname}${search}`, undefined, { shallow: true });
   };
 
   const _handleBlur = useCallback(() => {

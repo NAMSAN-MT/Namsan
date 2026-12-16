@@ -1,4 +1,5 @@
 import { Timestamp, documentId } from 'firebase/firestore';
+import type firebase from 'firebase/compat/app';
 import { EndPointType, NewsType, TQuery } from '@Type/api.type';
 import { RemoteImage } from '@Interface/image.interface';
 
@@ -30,7 +31,7 @@ export interface IParameter {
 }
 
 export interface News {
-  id: any;
+  id: string;
   documentId?: string;
   title: string;
   content: string;
@@ -44,7 +45,7 @@ export interface News {
   dateYearMonth?: string;
   dateYearMonthDate?: string;
   order: number;
-  memberId?: any[];
+  memberId?: firebase.firestore.DocumentReference[];
   prevNews?: { id: string; title: string };
   nextNews?: { id: string; title: string };
 }

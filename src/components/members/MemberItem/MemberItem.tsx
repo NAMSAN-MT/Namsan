@@ -16,8 +16,8 @@ const MemberItem = ({
 }: IMemberItemProps) => {
   const router = useRouter();
 
-  const _handleClick = async () => {
-    router.push(`/${intl.locale}/member/${order}`);
+  const _handleClick = () => {
+    void router.push(`/${intl.locale}/member/${order ?? ''}`);
   };
 
   return (

@@ -31,7 +31,7 @@ const Members: React.FC<Props> = ({ members, workMap }) => (
 
 export default Members;
 
-export const getStaticPaths: GetStaticPaths = async () => ({
+export const getStaticPaths: GetStaticPaths = () => ({
   paths: locales.map(locale => ({ params: { locale } })),
   fallback: false,
 });
@@ -49,7 +49,8 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
   // gatsby workMap: { categoryInfo[0]: categoryId } over allWork sorted categoryId ASC
   const work = await getAllWork();
   const workMap = work.reduce<Record<string, string>>((acc, w) => {
-    if (w.categoryInfo?.[0] !== undefined) acc[w.categoryInfo[0]] = w.categoryId;
+    if (w.categoryInfo?.[0] !== undefined)
+      acc[w.categoryInfo[0]] = w.categoryId;
     return acc;
   }, {});
 

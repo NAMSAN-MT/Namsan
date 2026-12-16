@@ -1,5 +1,5 @@
 import { WithIntlProps } from '@Hocs/withTranslations';
 
-interface IRecruiteSectionProps extends WithIntlProps {}
+type IRecruiteSectionProps = WithIntlProps;
 
 export type { IRecruiteSectionProps };

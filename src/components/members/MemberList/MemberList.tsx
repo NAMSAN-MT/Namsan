@@ -18,7 +18,7 @@ const MemberList = ({ intl, members }: IMemberListProps) => {
   const [memberList, setMemberList] = useState<IMember[]>(members);
 
   useEffect(() => {
-    (async () => {
+    {
       const params = {
         name,
         position,
@@ -39,7 +39,7 @@ const MemberList = ({ intl, members }: IMemberListProps) => {
         );
       });
       setMemberList(newMembers);
-    })();
+    }
   }, [name, position, businessField, intl.locale]);
 
   if (!memberList || memberList.length === 0) {

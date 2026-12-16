@@ -1,1 +1,1 @@
-export { default } from "./FilledArrowIcon";
+export { default } from './FilledArrowIcon';

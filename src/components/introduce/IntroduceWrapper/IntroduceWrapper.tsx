@@ -19,14 +19,14 @@ const IntroduceWrapper = (props: IntroduceWrapperProps) => {
     window.addEventListener('resize', _setSize);
     _setSize();
     return () => window.removeEventListener('resize', _setSize);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // 마운트 시 1회만 등록한다(의도적으로 빈 deps).
   }, []);
 
   return (
     <S.IntroduceWrapper>
       <S.TextWrapper
         dangerouslySetInnerHTML={{
-          __html: t.raw(`introduce.phrase1${suffix}`),
+          __html: t.raw(`introduce.phrase1${suffix}`) as string,
         }}
       ></S.TextWrapper>
       <AnimationImage
@@ -36,7 +36,7 @@ const IntroduceWrapper = (props: IntroduceWrapperProps) => {
       />
       <S.TextWrapper
         dangerouslySetInnerHTML={{
-          __html: t.raw(`introduce.phrase3_main${suffix}`),
+          __html: t.raw(`introduce.phrase3_main${suffix}`) as string,
         }}
       ></S.TextWrapper>
       <AnimationImage

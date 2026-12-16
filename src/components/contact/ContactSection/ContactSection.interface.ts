@@ -1,5 +1,5 @@
 import { WithIntlProps } from '@Hocs/withTranslations';
 
-interface IContactSectionProps extends WithIntlProps {}
+type IContactSectionProps = WithIntlProps;
 
 export type { IContactSectionProps };

@@ -65,12 +65,12 @@ const useThirdSection = (props: IThirdSectionProps) => {
       setMainVideo(mainVideo);
       setMainPoster(cardEN.src);
     };
-    init();
+    void init();
   }, [props.isMobile, props.isTablet, locale, mainVideo]);
 
   const handleNavigateTo = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
-    handleNavigate('work');
+    void handleNavigate('work');
   };
 
   return {

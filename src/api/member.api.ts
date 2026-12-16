@@ -20,8 +20,8 @@ const getMember = async (memberId: string) => {
 
   const memberWithImage = {
     ...member,
-    imagePath: await getFileFromStorage(member.image as any),
-    bgImagePath: await getFileFromStorage(member.bgImage as any),
+    imagePath: await getFileFromStorage(member.image as unknown as string),
+    bgImagePath: await getFileFromStorage(member.bgImage as unknown as string),
   };
 
   return memberWithImage;

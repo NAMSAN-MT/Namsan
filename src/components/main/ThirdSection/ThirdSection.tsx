@@ -29,7 +29,7 @@ const ThirdSection = (props: IThirdSectionProps) => {
                 <S.Title
                   as="h2"
                   dangerouslySetInnerHTML={{
-                    __html: t.raw(`main.title3_2${suffix}`),
+                    __html: t.raw(`main.title3_2${suffix}`) as string,
                   }}
                 ></S.Title>
                 <BaseButton className="primary" onClick={handleNavigateTo}>

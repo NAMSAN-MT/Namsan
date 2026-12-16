@@ -42,15 +42,15 @@ const NewsDetail = (props: Props) => {
     window.open(originalLink ?? '', '_blank');
   };
   const handleClickList = () => {
-    router.push(`/${props.intl.locale}/news`);
+    void router.push(`/${props.intl.locale}/news`);
   };
   const handleMove = (event: React.MouseEvent<HTMLButtonElement>) => {
     const _id = event.currentTarget.dataset.id as 'prev' | 'next';
-    router.push(`/${props.intl.locale}/news/${_id}`);
+    void router.push(`/${props.intl.locale}/news/${_id}`);
   };
   const handleClickProfile = (order: string) => {
     if (!order) return;
-    router.push(`/${props.intl.locale}/member/${order}`);
+    void router.push(`/${props.intl.locale}/member/${order}`);
   };
 
   const isMediaNews = newsType === 'media';
@@ -99,9 +99,9 @@ const NewsDetail = (props: Props) => {
         {isNewsImageData && (
           <article className="top">
             <AppImage
-              src={newsImageData!.src}
-              width={newsImageData!.width}
-              height={newsImageData!.height}
+              src={newsImageData.src}
+              width={newsImageData.width}
+              height={newsImageData.height}
               alt=""
             />
           </article>

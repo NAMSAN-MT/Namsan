@@ -17,7 +17,7 @@ const SecondSection = (props: ISecondSectionProps) => {
         <S.Title as="h2">{t('main.title2')}</S.Title>
         <S.Description
           dangerouslySetInnerHTML={{
-            __html: t.raw(`main.description2${suffix}`),
+            __html: t.raw(`main.description2${suffix}`) as string,
           }}
         />
         <BaseButton className="primary" onClick={handleNavigateTo}>
