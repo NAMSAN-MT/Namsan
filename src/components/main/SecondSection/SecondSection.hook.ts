@@ -3,9 +3,9 @@ import useNavigate from '@Hooks/useNavigate';
 const useSecondSection = () => {
   const { handleNavigate } = useNavigate();
 
-   const handleNavigateTo = (event: React.MouseEvent<HTMLButtonElement>) => {
+  const handleNavigateTo = (event: React.MouseEvent<HTMLButtonElement>) => {
     event.preventDefault();
-    handleNavigate('introduce');
+    void handleNavigate('introduce');
   };
 
   return {

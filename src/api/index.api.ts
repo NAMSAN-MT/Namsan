@@ -10,7 +10,6 @@ import {
   addDoc,
   collection,
   doc,
-  DocumentData,
   FieldPath,
   QueryDocumentSnapshot,
   QuerySnapshot,
@@ -47,7 +46,8 @@ export const GetDataListQuery = async <U>({
   const orderByRef = getMultipleOrderByQueries(whereRef, orderByConditions);
 
   /* snapshot get */
-  const snapshot = (await orderByRef.get()) as QuerySnapshot;
+  // compat 스냅샷을 모듈러 타입으로 읽는다(getData 가 모듈러 시그니처).
+  const snapshot = (await orderByRef.get()) as unknown as QuerySnapshot;
   return snapshot.docs.map(doc => getData<U>(doc, searchFields));
 };
 
@@ -88,32 +88,29 @@ export const getData = <U>(
   } as U;
 };
 
+// fieldPath 는 모듈러 FieldPath 타입으로 선언돼 있지만 이 레포는 문자열만 넘긴다.
+type CompatQuery = firebase.firestore.Query;
+
 const getMultipleWhereQueries = (
-  ref: firebase.firestore.DocumentData,
+  ref: CompatQuery,
   conditions: QueryWhereOptions[],
 ) => {
-  return conditions.reduce<firebase.firestore.DocumentData>(
-    (acc: DocumentData, cur) => {
-      if (!cur.value) return acc;
-      return acc.where(cur.fieldPath, cur.opStr, cur.value);
-    },
-    ref,
-  );
+  return conditions.reduce<CompatQuery>((acc, cur) => {
+    if (!cur.value) return acc;
+    return acc.where(cur.fieldPath as string, cur.opStr, cur.value);
+  }, ref);
 };
 
 const getMultipleOrderByQueries = (
-  ref: firebase.firestore.DocumentData,
+  ref: CompatQuery,
   conditions: QueryOrderByOptions[],
 ) => {
-  return conditions.reduce<firebase.firestore.DocumentData>(
-    (acc: DocumentData, cur) => {
-      const orderByRef = acc.orderBy(cur.fieldPath, cur.directionStr);
+  return conditions.reduce<CompatQuery>((acc, cur) => {
+    const orderByRef = acc.orderBy(cur.fieldPath as string, cur.directionStr);
 
-      if (!cur.limit) return orderByRef;
-      return orderByRef.limit(cur.limit);
-    },
-    ref,
-  );
+    if (!cur.limit) return orderByRef;
+    return orderByRef.limit(cur.limit);
+  }, ref);
 };
 
 export const getFilesFromStorage = async (storagePath: string) => {

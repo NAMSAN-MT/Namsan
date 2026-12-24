@@ -15,7 +15,7 @@ export const localePaths = (): ReturnType<GetStaticPaths> => ({
 
 export const localeProps =
   (extra?: Record<string, unknown>): GetStaticProps<LocalePageProps> =>
-  async context => {
+  context => {
     const locale = context.params?.locale as Locale;
     if (!locales.includes(locale)) {
       return { notFound: true };

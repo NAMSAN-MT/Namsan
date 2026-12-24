@@ -1,5 +1,5 @@
 import { WithIntlProps } from '@Hocs/withTranslations';
 
-interface IFooterProps extends WithIntlProps {}
+type IFooterProps = WithIntlProps;
 
 export type { IFooterProps };

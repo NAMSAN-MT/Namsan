@@ -104,7 +104,7 @@ export const getStaticProps: GetStaticProps<Props> = async ({ params }) => {
     ...node,
     // gatsby's node.id was the Firestore doc id; expose it as `id` so
     // NewsDetail's getNewsMember(id) (client-side member lookup) keys correctly.
-    id: node.documentId,
+    id: String(node.documentId),
     // NewsDoc marks these optional; the shared `News` shape requires them and
     // gatsby's news docs always carried them. Coalesce to '' to satisfy both.
     originalLink: node.originalLink ?? '',

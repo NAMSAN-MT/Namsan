@@ -18,11 +18,14 @@ const POLICY_DIR = path.join(process.cwd(), 'src/content/policy');
 const slugFromFile = (file: string): string => {
   const raw = fs.readFileSync(path.join(POLICY_DIR, file), 'utf8');
   const { data } = matter(raw);
-  return String(data.slug ?? `/${file.replace(/\.md$/, '')}`).replace(/^\//, '');
+  return String(data.slug ?? `/${file.replace(/\.md$/, '')}`).replace(
+    /^\//,
+    '',
+  );
 };
 
 const readPolicyFiles = (): string[] =>
-  fs.readdirSync(POLICY_DIR).filter((f) => f.endsWith('.md'));
+  fs.readdirSync(POLICY_DIR).filter(f => f.endsWith('.md'));
 
 interface PolicyPageProps {
   content: string;
@@ -51,23 +54,21 @@ const PolicyTemplate = ({ content, locale }: PolicyPageProps) => {
 
 export default PolicyTemplate;
 
-export const getStaticPaths: GetStaticPaths = async () => {
+export const getStaticPaths: GetStaticPaths = () => {
   const slugs = readPolicyFiles().map(slugFromFile); // ['privacy', 'disclaimer']
-  const paths = locales.flatMap((locale) =>
-    slugs.map((slug) => ({ params: { locale, slug } })),
+  const paths = locales.flatMap(locale =>
+    slugs.map(slug => ({ params: { locale, slug } })),
   );
   return { paths, fallback: false };
 };
 
-export const getStaticProps: GetStaticProps<PolicyPageProps> = async ({
-  params,
-}) => {
+export const getStaticProps: GetStaticProps<PolicyPageProps> = ({ params }) => {
   const locale = (params?.locale as Locale) ?? defaultLocale;
   const slug = params?.slug as string;
 
   // locate the .md whose (slash-stripped) frontmatter slug matches the route param
   const file =
-    readPolicyFiles().find((f) => slugFromFile(f) === slug) ?? `${slug}.md`;
+    readPolicyFiles().find(f => slugFromFile(f) === slug) ?? `${slug}.md`;
   const raw = fs.readFileSync(path.join(POLICY_DIR, file), 'utf8');
   const { content, data } = matter(raw);
 

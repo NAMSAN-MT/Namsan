@@ -50,7 +50,12 @@ const GNB = ({ intl, isTransparent, isMobile }: IGNBProps) => {
       isTransparent={isTransparent}
     >
       <S.LogoWrapper>
-        <Link className="link" key="home" href={`/${intl.locale}/`} about="home">
+        <Link
+          className="link"
+          key="home"
+          href={`/${intl.locale}/`}
+          about="home"
+        >
           <LogoIcon
             width="100%"
             isMobile={isMobile}

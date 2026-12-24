@@ -21,10 +21,10 @@ const useGNB = () => {
     if (lang === locale) return;
 
     if (pathname === '/en' || pathname === '/ko') {
-      router.push(`/${lang}/`);
+      void router.push(`/${lang}/`);
       return;
     }
-    router.push(pathname.replace(/^\/(en|ko)/, `/${lang}`));
+    void router.push(pathname.replace(/^\/(en|ko)/, `/${lang}`));
   };
 
   const handleMenuButtonClick = () => {

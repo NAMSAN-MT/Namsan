@@ -29,7 +29,7 @@ const WorkPage: React.FC<Props> = ({ categoryInfos, locale }) => {
 
 export default WorkPage;
 
-export const getStaticPaths: GetStaticPaths = async () => ({
+export const getStaticPaths: GetStaticPaths = () => ({
   paths: locales.map(locale => ({ params: { locale } })),
   fallback: false,
 });

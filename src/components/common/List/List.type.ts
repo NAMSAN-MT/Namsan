@@ -1,9 +1,9 @@
-import { SubCategory } from './List';
+import type { ReactElement } from 'react';
 
 export type MainCategoryType = {
   id: string;
   name: string;
-  children?: ReturnType<typeof SubCategory>[];
+  children?: ReactElement<SubCategoryType>[];
   language?: string;
 };
 

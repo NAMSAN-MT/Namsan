@@ -20,7 +20,7 @@ const useFifthSection = () => {
     if (data === 'download') {
       _download();
     } else if (data === 'direct') {
-      handleNavigate('contact');
+      void handleNavigate('contact');
     }
   };
 
